@@ -12,7 +12,7 @@ Clone the repository and open `tracker.html` in a modern browser. No build step,
 - Save problem links, notes, attempts, and solved status.
 - Track practice streaks, completion rate, attempts, and difficulty distribution.
 - Sort the problem list and choose a random unsolved problem.
-- Schedule reviews with spaced-repetition intervals.
+- Track LeetCode Problem of the Day entries by date, difficulty, and solved status.\n- Schedule reviews with spaced-repetition intervals.
 - Export a versioned JSON backup and import it without overwriting existing records.
 - Keep data in browser localStorage; no practice data is sent to a server.
 
