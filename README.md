@@ -1,23 +1,37 @@
 # DSA Practice Tracker
 
-A small, private-by-default study tool for keeping track of coding problems and planning reviews.
+A lightweight browser-based workspace for organizing DSA problem solving and review sessions.
 
-## Open the app
+## Run locally
 
-Open [tracker.html](./tracker.html) in a modern browser. No install, account, server, or build step is needed.
+Clone the repository and open `tracker.html` in a modern browser. No build step, account, server, or database is required.
 
 ## Features
 
-- Record a problem, topic, difficulty, link, and notes.
-- Track attempts and mark problems solved.
-- See review reminders, and search or filter your list.
-- Export your records as a JSON backup.
-- Store data in this browser with localStorage; nothing is sent to a server.
+- Add, edit, search, and filter problems by topic and difficulty.
+- Save problem links, notes, attempts, and solved status.
+- Track practice streaks, completion rate, attempts, and difficulty distribution.
+- Sort the problem list and choose a random unsolved problem.
+- Schedule reviews with spaced-repetition intervals.
+- Export a versioned JSON backup and import it without overwriting existing records.
+- Keep data in browser localStorage; no practice data is sent to a server.
 
-## Data and limitations
+## Backup and privacy
 
-The tracker stores records only in the browser profile where it is opened. Clearing browser storage removes them, so use **Export data** to keep a backup. This first version is a single-page prototype; importing backups and automated sync are not implemented yet.
+Use **Export data** to download a JSON backup. Import merges new problem IDs and skips duplicates. Data is stored in the current browser profile; clearing browser storage removes it.
 
-## Project status
+## Tests
 
-This is an actively developed learning project. Suggestions and bug reports are welcome through GitHub Issues.
+Run the pure JavaScript utility tests with Node.js:
+
+```bash
+node --test tests/*.test.cjs
+```
+
+## Main files
+
+- `tracker.html` — app interface and local data workflow
+- `enhancements.js` — dashboard insights, sorting, random practice, backup import
+- `tracker-analytics.js` — reusable progress and filtering calculations
+- `backup-utils.js` — backup validation, serialization, and safe merge
+- `review-schedule.js` — spaced-repetition schedule calculations
