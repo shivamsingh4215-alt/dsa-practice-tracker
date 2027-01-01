@@ -9,10 +9,10 @@ test("empty input returns zeroed analytics", () => {
   });
 });
 
-test("analytics ignores unknown difficulty and invalid dates", () => {
+test("analytics ignores unknown difficulty, invalid dates, and invalid attempt values", () => {
   const stats = analytics.getStats([
     { solved: true, attempts: 2, difficulty: "Easy", created: "not-a-date" },
-    { solved: false, attempts: -1, difficulty: "Expert", nextReview: "2000-01-01" }
+    { solved: false, attempts: "not-a-number", difficulty: "Expert", nextReview: "2000-01-01" }
   ], new Date("2026-01-01T12:00:00Z"));
   assert.equal(stats.total, 2);
   assert.equal(stats.solved, 1);
